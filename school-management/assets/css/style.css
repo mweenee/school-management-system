@@ -1,0 +1,241 @@
+/* ========================================
+   GLOBAL
+   ======================================== */
+
+body {
+    margin: 0;
+    padding-top: 70px;
+    background: #f5f7fb;
+    font-family: "Segoe UI", Arial, sans-serif;
+}
+
+
+/* ========================================
+   TOP NAVBAR
+   ======================================== */
+
+.navbar {
+    height: 70px;
+    z-index: 1100;
+}
+
+#sidebarToggle {
+    width: 42px;
+    height: 38px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    border: none;
+    border-radius: 8px;
+
+    font-size: 20px;
+
+    transition: 0.2s ease;
+}
+
+#sidebarToggle:hover {
+    transform: scale(1.05);
+}
+
+
+/* ========================================
+   SIDEBAR
+   ======================================== */
+
+.sidebar {
+    position: fixed;
+
+    top: 70px;
+    left: 0;
+
+    width: 240px;
+    height: calc(100vh - 70px);
+
+    background: #212529;
+
+    overflow-y: auto;
+
+    z-index: 1000;
+
+    transition: transform 0.3s ease;
+}
+
+
+/* Sidebar content */
+
+.sidebar-inner {
+    padding-top: 25px;
+    padding-bottom: 25px;
+}
+
+
+/* Sidebar links */
+
+.sidebar a {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+
+    width: 100%;
+
+    padding: 14px 24px;
+
+    color: white;
+    text-decoration: none;
+
+    font-size: 15px;
+
+    transition:
+        background 0.2s ease,
+        padding-left 0.2s ease;
+}
+
+
+/* Icons */
+
+.sidebar a i {
+    width: 20px;
+    font-size: 18px;
+}
+
+
+/* Hover */
+
+.sidebar a:hover {
+    background: #0d6efd;
+    padding-left: 29px;
+}
+
+
+/* Hidden sidebar */
+
+.sidebar.hide {
+    transform: translateX(-100%);
+}
+
+
+/* ========================================
+   PAGE CONTENT
+   ======================================== */
+
+.page-wrapper {
+    min-height: calc(100vh - 70px);
+}
+
+
+/*
+   Every normal page using .main
+   automatically leaves room for sidebar.
+*/
+
+.main {
+    margin-left: 240px;
+
+    padding: 25px;
+
+    min-height: calc(100vh - 70px);
+
+    transition:
+        margin-left 0.3s ease,
+        width 0.3s ease;
+}
+
+
+/* Content when sidebar is collapsed */
+
+.main.expand {
+    margin-left: 0;
+}
+
+
+/* ========================================
+   CARDS
+   ======================================== */
+
+.card {
+    border: none;
+
+    border-radius: 15px;
+
+    background: white;
+
+    box-shadow: 0 3px 12px rgba(0, 0, 0, 0.08);
+}
+
+
+/* ========================================
+   TABLES
+   ======================================== */
+
+table {
+    background: white;
+}
+
+table th {
+    vertical-align: middle;
+}
+
+
+/* ========================================
+   BUTTONS
+   ======================================== */
+
+.btn {
+    border-radius: 8px;
+}
+
+
+/* ========================================
+   FORM CONTROLS
+   ======================================== */
+
+input,
+select,
+textarea {
+    border-radius: 8px !important;
+}
+
+
+/* ========================================
+   RESPONSIVE
+   ======================================== */
+
+@media (max-width: 768px) {
+
+    /*
+       On smaller screens the sidebar
+       starts hidden.
+    */
+
+    .sidebar {
+        transform: translateX(-100%);
+    }
+
+
+    /*
+       When the menu button is clicked,
+       show the sidebar.
+    */
+
+    .sidebar:not(.hide) {
+        transform: translateX(0);
+    }
+
+
+    /*
+       Content uses the full screen.
+    */
+
+    .main {
+        margin-left: 0;
+        padding: 20px;
+    }
+
+
+    .main.expand {
+        margin-left: 0;
+    }
+
+}

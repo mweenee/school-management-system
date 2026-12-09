@@ -1,0 +1,20 @@
+  id INTEGER PRIMARY KEY AUTOINCREMENT,
+    student_no TEXT UNIQUE,
+    fullname TEXT NOT NULL,
+    gender TEXT,
+    dob TEXT,
+    grade TEXT,
+    parent_name TEXT,
+    phone TEXT,
+    address TEXT,
+    created_at TEXT DEFAULT CURRENT_TIMESTAMP
+, fee_amount REAL DEFAULT 0)�1�5tablepaymentspaymentsCREATE TABLE payments (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    student_id INTEGER,
+    amount REAL,
+    term TEXT,
+    payment_date TEXT,
+    description TEXT,
+    created_at TEXT DEFAULT CURRENT_TIMESTAMP,
+    FOREIGN KEY(student_id) REFERENCES students(id)
+)�
